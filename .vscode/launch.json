@@ -11,15 +11,16 @@
             "program": "/usr/local/bin/srsenb",
             "args": [
                 "--expert.metrics_http_scrape_enable", "true",
-                "--expert.metrics_http_scrape_port", "8082",
+                "--expert.metrics_http_scrape_port", "8081",
                 "--enb_files.rr_config", "${workspaceFolder}/test/inter_cell_handover/rr.conf",
                 "--enb_files.sib_config","${workspaceFolder}/test/inter_cell_handover/sib.conf",
                 "--enb_files.drb_config","${workspaceFolder}/test/inter_cell_handover/drb.conf",
-                "${workspaceFolder}/test/inter_cell_handover/enb.conf"],
+                "${workspaceFolder}/test/inter_cell_handover/enb2.conf"],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
             "environment": [],
             "externalConsole": false,
+            // "miDebuggerPath": "/home/naposto/gdb",
             "MIMode": "gdb",
             "setupCommands": [
                 {
