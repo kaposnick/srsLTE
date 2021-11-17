@@ -26,13 +26,14 @@ public:
     void set_metrics(const enb_metrics_t& m, const uint32_t period_usec);
     void set_handle(const uint32_t enb_id); 
 
-    void init(const std::string& bindIp, const uint32_t bindPort);
+    void init(enb_metrics_interface* m_, const std::string& bindIp, const uint32_t bindPort);
     void stop();
 
     std::string getEnbId();
     const enb_metrics_t & getLatestMetrics();
 
 private:
+    enb_metrics_interface* m = nullptr;
     std::string enbId;
     enb_metrics_t metrics;
     struct MHD_Daemon * d;

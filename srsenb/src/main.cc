@@ -464,7 +464,7 @@ int main(int argc, char* argv[])
 {
   srslte_register_signal_handler();
   all_args_t                         args = {};
-  srslte::metrics_hub<enb_metrics_t> metricshub;
+  // srslte::metrics_hub<enb_metrics_t> metricshub;
   metrics_stdout                     metrics_screen;
 
   cout << "---  Software Radio Systems LTE eNodeB  ---" << endl << endl;
@@ -503,20 +503,20 @@ int main(int argc, char* argv[])
   }
 
   // Set metrics
-  metricshub.init(enb.get(), args.general.metrics_period_secs);
-  metricshub.add_listener(&metrics_screen);
+  // metricshub.init(enb.get(), args.general.metrics_period_secs);
+  // metricshub.add_listener(&metrics_screen);
   metrics_screen.set_handle(enb.get());
 
   srsenb::metrics_csv metrics_file(args.general.metrics_csv_filename);
   if (args.general.metrics_csv_enable) {
-    metricshub.add_listener(&metrics_file);
+    // metricshub.add_listener(&metrics_file);
     metrics_file.set_handle(enb.get());
   }
 
   srsenb::metrics_http_scrape metrics_http;
   if (args.general.http_scrape_enable) {
-    metrics_http.init(args.general.http_scrape_bind_ip, args.general.http_scrape_port);
-    metricshub.add_listener(&metrics_http);
+    metrics_http.init(enb.get(), args.general.http_scrape_bind_ip, args.general.http_scrape_port);
+    // metricshub.add_listener(&metrics_http);
     metrics_http.set_handle(args.enb.enb_id);
   }
 
@@ -541,7 +541,7 @@ int main(int argc, char* argv[])
     std::this_thread::sleep_for(std::chrono::milliseconds(10));
   }
   input.join();
-  metricshub.stop();
+  // metricshub.stop();
   enb->stop();
   cout << "---  exiting  ---" << endl;
 
